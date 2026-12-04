@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flow_file_downloader/src/flow_download_status.dart';
 import 'package:flow_file_downloader/src/flow_download_task.dart';
 import 'package:flow_file_downloader/src/flow_downloader_platform.dart';
@@ -30,9 +31,7 @@ class FlowDownloaderController {
   Future<void> initialize() async {
     if (_initialized || _disposed) return;
 
-    _eventSubscription = FlowDownloaderPlatform.events.listen(
-      _handleEvent,
-    );
+    _eventSubscription = FlowDownloaderPlatform.events.listen(_handleEvent);
 
     try {
       final initialDownloads = await FlowDownloaderPlatform.getDownloads();
@@ -87,10 +86,7 @@ class FlowDownloaderController {
     } catch (e) {
       _updateTask(
         id,
-        task.copyWith(
-          status: FlowDownloadStatus.failed,
-          error: e.toString(),
-        ),
+        task.copyWith(status: FlowDownloadStatus.failed, error: e.toString()),
       );
       rethrow;
     }
@@ -167,20 +163,17 @@ class FlowDownloaderController {
   void _scheduleCompletedRemoval(String id) {
     _cancelCompletedRemoval(id);
 
-    _completedRemovalTimers[id] = Timer(
-      completedRemovalDelay,
-      () {
-        if (_disposed) return;
+    _completedRemovalTimers[id] = Timer(completedRemovalDelay, () {
+      if (_disposed) return;
 
-        final currentTask = _downloads[id];
+      final currentTask = _downloads[id];
 
-        if (currentTask?.status == FlowDownloadStatus.completed) {
-          _downloads.remove(id);
-          _completedRemovalTimers.remove(id);
-          _notify();
-        }
-      },
-    );
+      if (currentTask?.status == FlowDownloadStatus.completed) {
+        _downloads.remove(id);
+        _completedRemovalTimers.remove(id);
+        _notify();
+      }
+    });
   }
 
   void _cancelCompletedRemoval(String id) {

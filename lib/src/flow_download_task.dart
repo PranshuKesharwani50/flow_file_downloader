@@ -54,7 +54,8 @@ class FlowDownloadTask {
         orElse: () => FlowDownloadStatus.queued,
       ),
       error: map['error']?.toString(),
-      createdAt: DateTime.tryParse(map['createdAt']?.toString() ?? '') ??
+      createdAt:
+          DateTime.tryParse(map['createdAt']?.toString() ?? '') ??
           DateTime.now(),
     );
   }

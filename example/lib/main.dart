@@ -14,10 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flow File Downloader',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.blue,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
       home: const DownloadScreen(),
     );
   }
@@ -74,9 +71,8 @@ class _DownloadScreenState extends State<DownloadScreen> {
 
   void showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   String formatBytes(int bytes) {
@@ -117,9 +113,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Flow File Downloader'),
-      ),
+      appBar: AppBar(title: const Text('Flow File Downloader')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -159,10 +153,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Download Tasks',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
             const SizedBox(height: 12),
@@ -170,22 +161,18 @@ class _DownloadScreenState extends State<DownloadScreen> {
               child: FlowDownloaderBuilder(
                 builder: (context, downloads, controller) {
                   if (downloads.isEmpty) {
-                    return const Center(
-                      child: Text('No downloads yet'),
-                    );
+                    return const Center(child: Text('No downloads yet'));
                   }
                   return ListView.separated(
                     itemCount: downloads.length,
-                    separatorBuilder: (_, __) =>
-                        const SizedBox(height: 12),
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final task = downloads[index];
                       return Card(
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 task.fileName,
@@ -205,9 +192,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                                 ],
                               ),
                               const SizedBox(height: 8),
-                              LinearProgressIndicator(
-                                value: task.progress,
-                              ),
+                              LinearProgressIndicator(value: task.progress),
                               const SizedBox(height: 8),
                               Text(
                                 '${formatBytes(task.downloadedBytes)}'
@@ -216,9 +201,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                               if (task.error != null)
                                 Text(
                                   task.error!,
-                                  style: const TextStyle(
-                                    color: Colors.red,
-                                  ),
+                                  style: const TextStyle(color: Colors.red),
                                 ),
                               const SizedBox(height: 8),
                               Wrap(
@@ -231,8 +214,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                                           controller.pause(task.id),
                                       icon: const Icon(Icons.pause),
                                     ),
-                                  if (task.status ==
-                                      FlowDownloadStatus.paused)
+                                  if (task.status == FlowDownloadStatus.paused)
                                     IconButton(
                                       onPressed: () =>
                                           controller.resume(task.id),
@@ -242,8 +224,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                                           FlowDownloadStatus.downloading ||
                                       task.status ==
                                           FlowDownloadStatus.queued ||
-                                      task.status ==
-                                          FlowDownloadStatus.paused)
+                                      task.status == FlowDownloadStatus.paused)
                                     IconButton(
                                       onPressed: () =>
                                           controller.cancel(task.id),

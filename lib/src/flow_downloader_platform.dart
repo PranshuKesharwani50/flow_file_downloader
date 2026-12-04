@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+
 import 'flow_download_task.dart';
 
 class FlowDownloaderPlatform {
@@ -39,21 +40,15 @@ class FlowDownloaderPlatform {
   }
 
   static Future<void> pause(String taskId) async {
-    await _methodChannel.invokeMethod('pause', {
-      'taskId': taskId,
-    });
+    await _methodChannel.invokeMethod('pause', {'taskId': taskId});
   }
 
   static Future<void> resume(String taskId) async {
-    await _methodChannel.invokeMethod('resume', {
-      'taskId': taskId,
-    });
+    await _methodChannel.invokeMethod('resume', {'taskId': taskId});
   }
 
   static Future<void> cancel(String taskId) async {
-    await _methodChannel.invokeMethod('cancel', {
-      'taskId': taskId,
-    });
+    await _methodChannel.invokeMethod('cancel', {'taskId': taskId});
   }
 
   static Future<void> cancelAll() async {
@@ -61,9 +56,7 @@ class FlowDownloaderPlatform {
   }
 
   static Future<void> retry(String taskId) async {
-    await _methodChannel.invokeMethod('retry', {
-      'taskId': taskId,
-    });
+    await _methodChannel.invokeMethod('retry', {'taskId': taskId});
   }
 
   static Future<List<FlowDownloadTask>> getDownloads() async {
@@ -72,9 +65,10 @@ class FlowDownloaderPlatform {
     if (result == null) return [];
 
     return (result as List)
-        .map((item) => FlowDownloadTask.fromMap(
-              Map<dynamic, dynamic>.from(item as Map),
-            ))
+        .map(
+          (item) =>
+              FlowDownloadTask.fromMap(Map<dynamic, dynamic>.from(item as Map)),
+        )
         .toList();
   }
 }

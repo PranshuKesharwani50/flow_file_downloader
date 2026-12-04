@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+
 import 'flow_download_task.dart';
 import 'flow_downloader_controller.dart';
 
@@ -13,14 +14,10 @@ typedef FlowDownloaderWidgetBuilder = Widget Function(
 class FlowDownloaderBuilder extends StatefulWidget {
   final FlowDownloaderWidgetBuilder builder;
 
-  const FlowDownloaderBuilder({
-    super.key,
-    required this.builder,
-  });
+  const FlowDownloaderBuilder({super.key, required this.builder});
 
   @override
-  State<FlowDownloaderBuilder> createState() =>
-      _FlowDownloaderBuilderState();
+  State<FlowDownloaderBuilder> createState() => _FlowDownloaderBuilderState();
 }
 
 class _FlowDownloaderBuilderState extends State<FlowDownloaderBuilder> {
@@ -39,11 +36,7 @@ class _FlowDownloaderBuilderState extends State<FlowDownloaderBuilder> {
       stream: _controller.stream,
       initialData: _controller.downloads,
       builder: (context, snapshot) {
-        return widget.builder(
-          context,
-          snapshot.data ?? [],
-          _controller,
-        );
+        return widget.builder(context, snapshot.data ?? [], _controller);
       },
     );
   }

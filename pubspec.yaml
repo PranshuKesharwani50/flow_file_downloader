@@ -1,7 +1,10 @@
 name: flow_file_downloader
-description: "A new Flutter plugin project."
+description: A Flutter file downloader plugin for Android and iOS with download progress, speed tracking, pause, resume, cancel, retry, custom headers, and download queue management.
 version: 1.0.0
-homepage:
+homepage: https://github.com/PranshuKesharwani50/flow_file_downloader
+repository: https://github.com/PranshuKesharwani50/flow_file_downloader
+issue_tracker: https://github.com/PranshuKesharwani50/flow_file_downloader/issues
+license: MIT
 
 environment:
   sdk: ^3.14.0

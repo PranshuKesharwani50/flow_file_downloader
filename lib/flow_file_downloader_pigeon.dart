@@ -7,8 +7,9 @@ import 'src/messages.g.dart';
 /// non-web platforms.
 class PigeonFlowFileDownloader extends FlowFileDownloaderPlatform {
   /// Creates a new plugin implementation instance.
-  PigeonFlowFileDownloader({@visibleForTesting FlowFileDownloaderPluginApi? api})
-    : _hostApi = api ?? FlowFileDownloaderPluginApi();
+  PigeonFlowFileDownloader({
+    @visibleForTesting FlowFileDownloaderPluginApi? api,
+  }) : _hostApi = api ?? FlowFileDownloaderPluginApi();
 
   final FlowFileDownloaderPluginApi _hostApi;
 
